@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner-es.svg" alt="asistente-voz-local" width="100%"></p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/funciona-sin%20internet-d9b26b?style=flat-square&labelColor=1b2340" alt="Funciona sin internet">
   <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
 </p>
@@ -170,8 +170,15 @@ La página, las personalidades de serie y la voz están en español. Whisper y P
 
 ## Licencia
 
-[MIT](LICENSE). Los modelos tienen sus propias licencias: Whisper (MIT), Piper y la voz `sharvard` (MIT / CC BY), Qwen2.5 (Apache 2.0 en 1.5B y 7B, licencia de investigación en 3B) y bge-m3 (MIT).
+[Apache 2.0](LICENSE) © 2026 Pau Marti. Los modelos tienen sus propias licencias: Whisper (MIT), Piper y la voz `sharvard` (MIT / CC BY), Qwen2.5 (Apache 2.0 en 1.5B y 7B, licencia de investigación en 3B) y bge-m3 (MIT).
 
 ---
 
-<p align="center"><sub>Hecho por <a href="https://github.com/CarolusDevTeam">Carolus</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/carolus-logo-blanco.svg">
+    <img src="assets/carolus-logo.svg" alt="Carolus AI" width="200">
+  </picture></a>
+</p>
+
+<p align="center"><sub>Hecho por <b>Pau Marti</b> · <a href="https://github.com/CarolusDevTeam">Carolus AI</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>

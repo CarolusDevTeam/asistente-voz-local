@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner-en.svg" alt="asistente-voz-local" width="100%"></p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="License: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/runs-offline-d9b26b?style=flat-square&labelColor=1b2340" alt="Runs offline">
   <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
 </p>
@@ -170,8 +170,15 @@ The interface, the bundled personalities and the voice are Spanish. Whisper and 
 
 ## License
 
-[MIT](LICENSE). The models carry their own licences: Whisper (MIT), Piper and the `sharvard` voice (MIT / CC BY), Qwen2.5 (Apache 2.0 for 1.5B and 7B, research licence for 3B) and bge-m3 (MIT).
+[Apache 2.0](LICENSE) © 2026 Pau Marti. The models carry their own licences: Whisper (MIT), Piper and the `sharvard` voice (MIT / CC BY), Qwen2.5 (Apache 2.0 for 1.5B and 7B, research licence for 3B) and bge-m3 (MIT).
 
 ---
 
-<p align="center"><sub>Made by <a href="https://github.com/CarolusDevTeam">Carolus</a>. If it is useful to you, a star helps others find it.</sub></p>
+<p align="center">
+  <a href="https://github.com/CarolusDevTeam"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/carolus-logo-blanco.svg">
+    <img src="assets/carolus-logo.svg" alt="Carolus AI" width="200">
+  </picture></a>
+</p>
+
+<p align="center"><sub>Made by <b>Pau Marti</b> · <a href="https://github.com/CarolusDevTeam">Carolus AI</a>. If it is useful to you, a star helps others find it.</sub></p>
