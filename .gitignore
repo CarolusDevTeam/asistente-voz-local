@@ -1,0 +1,4 @@
+.env
+NOTAS-ESTE-SERVIDOR.md
+__pycache__/
+*.pyc

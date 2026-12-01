@@ -1,0 +1,113 @@
+# Agente de voz 100 % local:  docker compose up -d  y abre http://localhost:8088
+# La configuración se cambia en .env (copia .env.example).
+name: agente-local
+
+x-claves: &claves
+  LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-local}
+  LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secreto-local-cambialo-si-lo-abres-a-la-red}
+
+services:
+  # Mueve el audio en tiempo real entre el navegador y el agente (WebRTC)
+  livekit:
+    image: livekit/livekit-server:v1.9
+    restart: unless-stopped
+    environment:
+      # Los puertos de dentro tienen que ser los mismos que los de fuera: LiveKit
+      # anuncia al navegador "conéctate a NODE_IP:puerto", y ese puerto es el suyo.
+      LIVEKIT_CONFIG: |
+        port: ${LK_PUERTO:-7880}
+        rtc:
+          tcp_port: ${LK_PUERTO_TCP:-7881}
+          udp_port: ${LK_PUERTO_UDP:-7882}
+          use_external_ip: false
+          node_ip: ${NODE_IP:-127.0.0.1}
+        keys:
+          ${LIVEKIT_API_KEY:-local}: ${LIVEKIT_API_SECRET:-secreto-local-cambialo-si-lo-abres-a-la-red}
+        logging:
+          level: warn
+    ports:
+      # Solo en este ordenador por defecto (ESCUCHAR_EN=127.0.0.1). Ver README para abrirlo a la red.
+      - "${ESCUCHAR_EN:-127.0.0.1}:${LK_PUERTO:-7880}:${LK_PUERTO:-7880}"
+      - "${ESCUCHAR_EN:-127.0.0.1}:${LK_PUERTO_TCP:-7881}:${LK_PUERTO_TCP:-7881}"
+      - "${ESCUCHAR_EN:-127.0.0.1}:${LK_PUERTO_UDP:-7882}:${LK_PUERTO_UDP:-7882}/udp"
+
+  # El cerebro (LLM) y los embeddings para buscar en tus documentos
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      # Mantener el modelo cargado: si no, Ollama lo saca de memoria a los 5 min sin
+      # uso y la siguiente conversación empieza con varios segundos de espera.
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:--1}
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 30
+
+  # Descarga los modelos la primera vez (puede tardar: son unos GB). Luego no hace nada.
+  modelos:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama: { condition: service_healthy }
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull ${LLM_MODELO:-qwen2.5:1.5b} && ollama pull ${EMBED_MODELO:-bge-m3}"]
+    restart: "no"
+
+  # El agente: oye (Whisper), busca en tus documentos, piensa (Ollama) y habla (Piper)
+  agente:
+    build: ./agente
+    image: agente-local:latest
+    restart: unless-stopped
+    depends_on:
+      livekit: { condition: service_started }
+      modelos: { condition: service_completed_successfully }
+    # Comparte la red de LiveKit: así llega al audio por 127.0.0.1, que es la
+    # dirección que LiveKit anuncia (con la red normal de Docker no habría sonido).
+    network_mode: service:livekit
+    environment:
+      <<: *claves
+      LIVEKIT_URL: ws://127.0.0.1:${LK_PUERTO:-7880}
+      LLM_MODELO: ${LLM_MODELO:-qwen2.5:1.5b}
+      EMBED_MODELO: ${EMBED_MODELO:-bge-m3}
+      PERSONALIDAD_POR_DEFECTO: ${PERSONALIDAD_POR_DEFECTO:-asistente}
+    volumes:
+      - ./personalidades:/personalidades:ro   # cada carpeta: personalidad.md + documentos/
+      - datos:/datos                          # caché de documentos y memoria de cada persona
+
+  # La página web, los pases para entrar en una sala, y subir documentos / ver la memoria
+  web:
+    image: agente-local:latest
+    restart: unless-stopped
+    depends_on: [agente]
+    command: ["python", "web.py"]
+    environment:
+      <<: *claves
+      EMBED_MODELO: ${EMBED_MODELO:-bge-m3}
+      LK_PUERTO: ${LK_PUERTO:-7880}
+      LIVEKIT_URL_PUBLICA: ${LIVEKIT_URL_PUBLICA:-}
+      WEB_PUERTO: ${WEB_PUERTO:-8088}
+    volumes:
+      - ./personalidades:/personalidades      # escribe aquí los documentos que subas
+      - datos:/datos
+    ports:
+      - "${ESCUCHAR_EN:-127.0.0.1}:${WEB_PUERTO:-8088}:${WEB_PUERTO:-8088}"
+
+  # Prueba de punta a punta sin navegador:  docker compose --profile prueba run --rm prueba
+  prueba:
+    image: agente-local:latest
+    profiles: ["prueba"]
+    network_mode: service:livekit
+    environment:
+      <<: *claves
+      LIVEKIT_URL: ws://127.0.0.1:${LK_PUERTO:-7880}
+      WEB_URL: http://web:${WEB_PUERTO:-8088}
+    volumes:
+      - ./pruebas:/pruebas:ro
+    command: ["python", "/pruebas/conversacion.py"]
+
+volumes:
+  ollama:
+  datos:

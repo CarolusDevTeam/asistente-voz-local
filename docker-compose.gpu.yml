@@ -1,0 +1,12 @@
+# Con tarjeta NVIDIA (y nvidia-container-toolkit instalado):
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# El LLM pasa a la GPU: las respuestas bajan de ~5 s a 1-2 s y puedes usar modelos más grandes.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

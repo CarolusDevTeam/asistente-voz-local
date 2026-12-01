@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de voz local</title>
+<style>
+  :root {
+    --fondo: #0f1115; --panel: #171a21; --borde: #262b36; --texto: #e8eaf0; --suave: #9aa3b2;
+    --escucha: #4fd1c5; --piensa: #f6c453; --habla: #8b7cf6; --error: #f87171;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  header h1 { font-size: 1rem; font-weight: 600; margin: 0; letter-spacing: .02em; }
+  header small { color: var(--suave); }
+  .contenido { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.5rem; padding: 0 1.5rem 2rem; max-width: 72rem; margin: 0 auto; }
+  @media (max-width: 860px) { .contenido { grid-template-columns: 1fr; } }
+
+  /* Personalidades */
+  .personas { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin: .5rem 0 1.5rem; border: 0; padding: 0; }
+  .personas legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .persona input { position: absolute; opacity: 0; }
+  .persona span {
+    display: block; padding: .55rem .9rem; border-radius: .8rem; border: 1px solid var(--borde);
+    background: var(--panel); cursor: pointer; max-width: 15rem;
+  }
+  .persona b { display: block; font-size: .95rem; }
+  .persona small { color: var(--suave); font-size: .78rem; line-height: 1.3; display: block; }
+  .persona input:checked + span { border-color: var(--habla); box-shadow: 0 0 0 1px var(--habla) inset; }
+  .persona input:focus-visible + span { outline: 3px solid var(--escucha); outline-offset: 2px; }
+  .persona input:disabled + span { opacity: .55; cursor: not-allowed; }
+
+  /* Escena central */
+  .escena { display: grid; justify-items: center; gap: 1.2rem; padding-top: .5rem; }
+  .orbe {
+    --c: #3a4152; --s: 1;
+    width: 10rem; height: 10rem; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, white), var(--c) 60%, color-mix(in srgb, var(--c) 40%, black));
+    box-shadow: 0 0 calc(2.5rem * var(--s)) color-mix(in srgb, var(--c) 60%, transparent);
+    transform: scale(var(--s)); transition: background .4s, box-shadow .1s;
+  }
+  .orbe[data-estado="listening"] { --c: var(--escucha); }
+  .orbe[data-estado="thinking"]  { --c: var(--piensa); animation: latido 1.2s ease-in-out infinite; }
+  .orbe[data-estado="speaking"]  { --c: var(--habla); }
+  .orbe[data-estado="error"]     { --c: var(--error); }
+  @keyframes latido { 50% { filter: brightness(1.25); } }
+  @media (prefers-reduced-motion: reduce) { .orbe { transform: none !important; animation: none !important; } }
+  #estado { color: var(--suave); min-height: 1.5em; margin: 0; text-align: center; }
+  button {
+    font: inherit; font-weight: 600; padding: .85rem 2rem; border-radius: 999px; border: 0; cursor: pointer;
+    background: var(--texto); color: var(--fondo);
+  }
+  button.colgar { background: var(--error); color: white; }
+  button.enlace { background: none; color: var(--suave); padding: .1rem .3rem; font-weight: 500; text-decoration: underline; border-radius: .3rem; }
+  button:focus-visible { outline: 3px solid var(--escucha); outline-offset: 3px; }
+  button:disabled { opacity: .5; cursor: wait; }
+
+  /* Memoria */
+  #memoria { font-size: .85rem; color: var(--suave); text-align: center; max-width: 34rem; }
+  #memoria details { display: inline; }
+  #memoria summary { cursor: pointer; display: inline; }
+  #memoria p { background: var(--panel); border: 1px solid var(--borde); border-radius: .7rem; padding: .6rem .8rem; text-align: left; margin: .5rem 0; color: var(--texto); }
+
+  /* Conversación */
+  #charla { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .5rem; max-height: 42vh; overflow-y: auto; padding-right: .25rem; }
+  .linea { padding: .6rem .9rem; border-radius: .9rem; max-width: 85%; background: var(--panel); }
+  .linea.tu { align-self: flex-end; background: #233044; }
+  .linea b { display: block; font-size: .75rem; color: var(--suave); font-weight: 600; }
+  .fuentes { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+  .fuente { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; background: #2a2440; color: #c9c2ff; cursor: help; }
+
+  /* Documentos */
+  aside { background: var(--panel); border: 1px solid var(--borde); border-radius: 1rem; padding: 1rem; align-self: start; }
+  aside h2 { font-size: .95rem; margin: 0 0 .2rem; }
+  aside > p { color: var(--suave); font-size: .82rem; margin: 0 0 .8rem; }
+  #zona {
+    border: 2px dashed var(--borde); border-radius: .8rem; padding: 1.1rem .8rem; text-align: center;
+    color: var(--suave); font-size: .85rem; transition: border-color .2s, background .2s;
+  }
+  #zona.encima { border-color: var(--escucha); background: color-mix(in srgb, var(--escucha) 8%, transparent); }
+  #zona button { margin-top: .5rem; padding: .45rem 1rem; font-size: .85rem; }
+  #subiendo { font-size: .82rem; min-height: 1.2em; margin: .5rem 0 0; }
+  #subiendo.mal { color: var(--error); }
+  #docs { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .3rem; }
+  #docs li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .85rem; padding: .35rem .5rem; border-radius: .5rem; background: #1d212a; }
+  #docs li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #docs li small { color: var(--suave); }
+  #docs button { background: none; color: var(--suave); padding: .1rem .45rem; font-size: 1rem; line-height: 1; }
+  #docs .vacio { background: none; color: var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Asistente de voz local</h1>
+  <small>Todo se procesa en esta máquina</small>
+</header>
+
+<div class="contenido">
+  <main>
+    <fieldset class="personas" id="personas"><legend>Con quién quieres hablar</legend></fieldset>
+
+    <div class="escena">
+      <div class="orbe" id="orbe" aria-hidden="true"></div>
+      <p id="estado" role="status" aria-live="polite">Elige con quién hablar y pulsa Empezar</p>
+      <button id="boton">Empezar</button>
+      <div id="memoria" hidden></div>
+    </div>
+
+    <section id="charla" aria-label="Conversación" aria-live="polite"></section>
+  </main>
+
+  <aside id="panel-docs" hidden>
+    <h2>Documentos</h2>
+    <p id="docs-ayuda">Lo que sepa esta personalidad. Puedes subirlos también en mitad de la conversación.</p>
+    <div id="zona">
+      Arrastra aquí PDF, .md o .txt
+      <br><button id="elegir" type="button">Elegir archivo</button>
+      <input id="archivo" type="file" accept=".pdf,.md,.txt" multiple hidden>
+    </div>
+    <p id="subiendo" role="status" aria-live="polite"></p>
+    <ul id="docs"></ul>
+  </aside>
+</div>
+
+<script src="/estatico/livekit-client.umd.js"></script>
+<script>
+const LK = LivekitClient;
+const $ = (id) => document.getElementById(id);
+const orbe = $("orbe"), estado = $("estado"), boton = $("boton"), charla = $("charla");
+const TEXTOS = { initializing: "Preparando…", listening: "Te escucho", thinking: "Pensando…", speaking: "Hablando · puedes interrumpirme" };
+let sala = null, agente = null, perfiles = [], fuentesPendientes = null;
+
+// Cada navegador tiene su identificador: con él se guarda lo que el asistente recuerda de ti
+let usuario = localStorage.getItem("agente-usuario");
+if (!/^u-[a-z0-9]{6,32}$/.test(usuario || "")) {
+  usuario = "u-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join("");
+  localStorage.setItem("agente-usuario", usuario);
+}
+const elegida = () => document.querySelector('input[name="persona"]:checked')?.value;
+const api = (ruta, opciones) => fetch(`/personalidades/${elegida()}${ruta}`, opciones);
+
+function ponerEstado(e, texto) {
+  orbe.dataset.estado = e;
+  estado.textContent = texto ?? TEXTOS[e] ?? "";
+}
+
+// ---------- Personalidades ----------
+async function cargarPersonalidades() {
+  perfiles = await (await fetch("/personalidades")).json();
+  const guardada = localStorage.getItem("agente-persona");
+  const caja = $("personas");
+  for (const p of perfiles) {
+    const l = document.createElement("label");
+    l.className = "persona";
+    l.innerHTML = `<input type="radio" name="persona" value="${p.id}"><span><b></b><small></small></span>`;
+    l.querySelector("b").textContent = p.nombre;
+    l.querySelector("small").textContent = p.descripcion;
+    caja.appendChild(l);
+  }
+  const marcar = caja.querySelector(`input[value="${guardada}"]`) || caja.querySelector("input");
+  if (marcar) marcar.checked = true;
+  caja.addEventListener("change", () => { localStorage.setItem("agente-persona", elegida()); alCambiarPersona(); });
+  alCambiarPersona();
+}
+
+function alCambiarPersona() {
+  const p = perfiles.find(x => x.id === elegida());
+  $("panel-docs").hidden = !p?.documentos;
+  if (p?.documentos) cargarDocumentos();
+  cargarMemoria();
+}
+
+// ---------- Memoria ----------
+async function cargarMemoria() {
+  const caja = $("memoria");
+  const { resumen } = await (await api(`/memoria?usuario=${usuario}`)).json();
+  caja.hidden = !resumen;
+  if (!resumen) return;
+  caja.innerHTML = `Se acuerda de ti · <details><summary>ver qué sabe</summary><p></p></details> · <button class="enlace" type="button">olvidar</button>`;
+  caja.querySelector("p").textContent = resumen;
+  caja.querySelector("button").onclick = async () => {
+    if (!confirm("¿Borrar lo que recuerda de ti esta personalidad?")) return;
+    await api(`/memoria?usuario=${usuario}`, { method: "DELETE" });
+    cargarMemoria();
+  };
+}
+
+// ---------- Documentos ----------
+async function cargarDocumentos() {
+  const lista = $("docs");
+  const docs = await (await api("/documentos")).json();
+  lista.innerHTML = docs.length ? "" : `<li class="vacio">Todavía no hay ninguno</li>`;
+  for (const d of docs) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span></span><small>${d.kb} KB</small><button type="button">×</button>`;
+    li.querySelector("span").textContent = li.querySelector("span").title = d.nombre;
+    const b = li.querySelector("button");
+    b.setAttribute("aria-label", `Borrar ${d.nombre}`);
+    b.onclick = async () => {
+      if (!confirm(`¿Borrar ${d.nombre}?`)) return;
+      await api(`/documentos/${encodeURIComponent(d.nombre)}`, { method: "DELETE" });
+      cargarDocumentos();
+    };
+    lista.appendChild(li);
+  }
+}
+
+async function subir(archivos) {
+  const aviso = $("subiendo");
+  for (const f of archivos) {
+    aviso.className = ""; aviso.textContent = `Leyendo ${f.name}…`;
+    const datos = new FormData();
+    datos.append("archivo", f);
+    const r = await api("/documentos", { method: "POST", body: datos });
+    if (r.ok) {
+      const { nombre, trozos } = await r.json();
+      aviso.textContent = `✓ ${nombre} listo (${trozos} ${trozos === 1 ? "trozo" : "trozos"}). Ya puedes preguntarle.`;
+    } else {
+      aviso.className = "mal"; aviso.textContent = `✗ ${f.name}: ${await r.text()}`;
+    }
+  }
+  cargarDocumentos();
+}
+
+const zona = $("zona");
+$("elegir").onclick = () => $("archivo").click();
+$("archivo").onchange = (e) => { subir(e.target.files); e.target.value = ""; };
+zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("encima"); });
+zona.addEventListener("dragleave", () => zona.classList.remove("encima"));
+zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("encima"); subir(e.dataTransfer.files); });
+
+// ---------- Conversación ----------
+// Una burbuja por segmento de transcripción; se va rellenando según llega el texto
+function burbuja(id, quien) {
+  let el = document.getElementById("seg-" + id);
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "seg-" + id;
+    el.className = "linea" + (quien === "tu" ? " tu" : "");
+    el.innerHTML = `<b>${quien === "tu" ? "Tú" : "Asistente"}</b><span></span>`;
+    charla.appendChild(el);
+    // Las fuentes llegan justo antes de la respuesta: van en la siguiente burbuja del asistente
+    if (quien !== "tu" && fuentesPendientes) {
+      const caja = document.createElement("div");
+      caja.className = "fuentes";
+      for (const f of fuentesPendientes) {
+        const c = document.createElement("span");
+        c.className = "fuente";
+        c.textContent = "Fuente: " + f.archivo;
+        c.title = f.texto;
+        caja.appendChild(c);
+      }
+      el.appendChild(caja);
+      fuentesPendientes = null;
+    }
+  }
+  return el.querySelector("span");
+}
+
+async function empezar() {
+  boton.disabled = true;
+  document.querySelectorAll('input[name="persona"]').forEach(i => i.disabled = true);
+  ponerEstado("initializing", "Conectando…");
+  try {
+    const r = await fetch(`/pase?personalidad=${elegida()}&usuario=${usuario}`);
+    if (!r.ok) throw new Error(await r.text());
+    const { url, token } = await r.json();
+    sala = new LK.Room({ audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+
+    sala.on(LK.RoomEvent.TrackSubscribed, (pista) => {
+      if (pista.kind === "audio") document.body.appendChild(pista.attach());
+    });
+    sala.on(LK.RoomEvent.ParticipantConnected, (p) => { if (p.kind === LK.ParticipantKind.AGENT) agente = p; });
+    sala.on(LK.RoomEvent.ParticipantAttributesChanged, (cambios, p) => {
+      if ("lk.agent.state" in cambios) { agente = p; ponerEstado(cambios["lk.agent.state"]); }
+    });
+    sala.on(LK.RoomEvent.Disconnected, terminado);
+
+    sala.registerTextStreamHandler("lk.transcription", async (lector, info) => {
+      const id = lector.info.attributes?.["lk.segment_id"] ?? lector.info.id;
+      const quien = info.identity === sala.localParticipant.identity ? "tu" : "asistente";
+      const span = burbuja(id, quien);
+      // Un mismo segmento puede llegar en varios flujos (provisional y final), cada
+      // uno con el texto entero: se sustituye, no se añade, o saldría repetido.
+      let texto = "";
+      for await (const trozo of lector) {
+        texto += trozo;
+        span.textContent = texto;
+        charla.scrollTop = charla.scrollHeight;
+      }
+    });
+    sala.registerTextStreamHandler("fuentes", async (lector) => {
+      try { fuentesPendientes = JSON.parse(await lector.readAll()); } catch { /* sin fuentes */ }
+    });
+
+    await sala.connect(url, token);
+    await sala.localParticipant.setMicrophoneEnabled(true);
+    await sala.startAudio();
+    for (const p of sala.remoteParticipants.values()) if (p.kind === LK.ParticipantKind.AGENT) agente = p;
+    ponerEstado("initializing", "Esperando al asistente…");
+    boton.textContent = "Terminar";
+    boton.className = "colgar";
+    boton.disabled = false;
+    requestAnimationFrame(animar);
+  } catch (e) {
+    console.error(e);
+    ponerEstado("error", e.name === "NotAllowedError"
+      ? "Sin permiso para usar el micrófono"
+      : "No he podido conectar. ¿Está todo arrancado? (docker compose ps)");
+    boton.disabled = false;
+    document.querySelectorAll('input[name="persona"]').forEach(i => i.disabled = false);
+    sala = null;
+  }
+}
+
+function terminado() {
+  sala = null; agente = null; fuentesPendientes = null;
+  boton.textContent = "Empezar"; boton.className = ""; boton.disabled = false;
+  document.querySelectorAll('input[name="persona"]').forEach(i => i.disabled = false);
+  orbe.style.setProperty("--s", 1);
+  ponerEstado("", "Conversación terminada. Pulsa para empezar otra");
+  // La memoria se actualiza al colgar: se mira otra vez en unos segundos
+  setTimeout(cargarMemoria, 8000);
+  setTimeout(cargarMemoria, 25000);
+}
+
+// El orbe crece con el volumen de quien esté hablando
+function animar() {
+  if (!sala) return;
+  const nivel = Math.max(agente?.audioLevel ?? 0, sala.localParticipant.audioLevel ?? 0);
+  orbe.style.setProperty("--s", (1 + Math.min(nivel * 1.6, 0.35)).toFixed(3));
+  requestAnimationFrame(animar);
+}
+
+boton.addEventListener("click", () => sala ? sala.disconnect() : empezar());
+cargarPersonalidades();
+</script>
+</body>
+</html>
