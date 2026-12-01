@@ -1,12 +1,16 @@
-# asistente-voz-local
+<p align="center"><img src="assets/banner-en.svg" alt="asistente-voz-local" width="100%"></p>
 
-**English** | [Español](README.es.md)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/runs-offline-d9b26b?style=flat-square&labelColor=1b2340" alt="Runs offline">
+  <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
+</p>
+
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#personalities">Personalities</a> · <a href="#configuration">Configuration</a></p>
 
 A voice assistant you talk to from your browser, where everything runs on your own machine: speech recognition, the language model, the voice, your documents. No API keys, no accounts, no audio leaving the computer.
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-3b82f6)](LICENSE)
-![Runs offline](https://img.shields.io/badge/runs-offline-22c55e)
-![Docker Compose](https://img.shields.io/badge/docker-compose-2496ed)
 
 ![The receptionist personality answering from a document, with the source shown under the reply](assets/demo.png)
 
@@ -50,9 +54,7 @@ It is slower than the big hosted models and a small model on CPU is not as sharp
 
 ## How it works
 
-```
-browser ──audio──▶ LiveKit ──▶ Whisper ──▶ your documents ──▶ Ollama ──▶ Piper ──audio──▶ browser
-```
+![Browser, LiveKit, Whisper, bge-m3, Ollama and Piper, all inside your machine](assets/arquitectura-en.svg)
 
 | Piece | Role | What it uses |
 |---|---|---|
@@ -169,3 +171,7 @@ The interface, the bundled personalities and the voice are Spanish. Whisper and 
 ## License
 
 [MIT](LICENSE). The models carry their own licences: Whisper (MIT), Piper and the `sharvard` voice (MIT / CC BY), Qwen2.5 (Apache 2.0 for 1.5B and 7B, research licence for 3B) and bge-m3 (MIT).
+
+---
+
+<p align="center"><sub>Made by <a href="https://github.com/CarolusDevTeam">Carolus</a>. If it is useful to you, a star helps others find it.</sub></p>

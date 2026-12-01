@@ -1,12 +1,16 @@
-# asistente-voz-local
+<p align="center"><img src="assets/banner-es.svg" alt="asistente-voz-local" width="100%"></p>
 
-[English](README.md) | **Español**
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: MIT"></a>
+  <img src="https://img.shields.io/badge/funciona-sin%20internet-d9b26b?style=flat-square&labelColor=1b2340" alt="Funciona sin internet">
+  <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
+</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+<p align="center"><a href="#ponerlo-en-marcha">Ponerlo en marcha</a> · <a href="#qué-hace">Qué hace</a> · <a href="#cómo-funciona">Cómo funciona</a> · <a href="#personalidades">Personalidades</a> · <a href="#configuración">Configuración</a></p>
 
 Un asistente de voz con el que hablas desde el navegador y que funciona entero en tu máquina: el reconocimiento de voz, el modelo de lenguaje, la voz y tus documentos. Sin claves de API, sin cuentas y sin que el audio salga del ordenador.
-
-[![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-3b82f6)](LICENSE)
-![Sin conexión](https://img.shields.io/badge/funciona-sin%20internet-22c55e)
-![Docker Compose](https://img.shields.io/badge/docker-compose-2496ed)
 
 ![La recepcionista contestando a partir de un documento, con la fuente debajo de la respuesta](assets/demo.png)
 
@@ -50,9 +54,7 @@ Es más lento que los grandes modelos en la nube, y un modelo pequeño en CPU no
 
 ## Cómo funciona
 
-```
-navegador ──voz──▶ LiveKit ──▶ Whisper ──▶ tus documentos ──▶ Ollama ──▶ Piper ──voz──▶ navegador
-```
+![Navegador, LiveKit, Whisper, bge-m3, Ollama y Piper, todo dentro de tu máquina](assets/arquitectura-es.svg)
 
 | Pieza | Para qué | Con qué |
 |---|---|---|
@@ -169,3 +171,7 @@ La página, las personalidades de serie y la voz están en español. Whisper y P
 ## Licencia
 
 [MIT](LICENSE). Los modelos tienen sus propias licencias: Whisper (MIT), Piper y la voz `sharvard` (MIT / CC BY), Qwen2.5 (Apache 2.0 en 1.5B y 7B, licencia de investigación en 3B) y bge-m3 (MIT).
+
+---
+
+<p align="center"><sub>Hecho por <a href="https://github.com/CarolusDevTeam">Carolus</a>. Si te resulta útil, una estrella ayuda a que otros lo encuentren.</sub></p>

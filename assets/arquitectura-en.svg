@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="372" viewBox="0 0 1280 372">
+<rect width="1280" height="372" rx="18" fill="#1b2340"/>
+<rect x="200" y="48" width="1050" height="222" rx="14" fill="none" stroke="#d9b26b" stroke-opacity="0.6" stroke-dasharray="7 7"/>
+<text x="222" y="78" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" letter-spacing="2" fill="#d9b26b">YOUR MACHINE  ·  NOTHING LEAVES IT</text>
+<rect x="30" y="130" width="140" height="110" rx="12" fill="#2c3760" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="100.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Browser</text>
+<text x="100.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">you speak here</text>
+<line x1="170" y1="185.0" x2="222" y2="185.0" stroke="#d9b26b" stroke-width="2.5"/><polygon points="230,185.0 220,179.0 220,191.0" fill="#d9b26b"/>
+<rect x="230" y="130" width="140" height="110" rx="12" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="300.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">LiveKit</text>
+<text x="300.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">WebRTC</text>
+<line x1="370" y1="185.0" x2="392" y2="185.0" stroke="#d9b26b" stroke-width="2.5"/><polygon points="400,185.0 390,179.0 390,191.0" fill="#d9b26b"/>
+<rect x="400" y="130" width="140" height="110" rx="12" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="470.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Whisper</text>
+<text x="470.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">speech to text</text>
+<line x1="540" y1="185.0" x2="562" y2="185.0" stroke="#d9b26b" stroke-width="2.5"/><polygon points="570,185.0 560,179.0 560,191.0" fill="#d9b26b"/>
+<rect x="570" y="130" width="140" height="110" rx="12" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="640.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">bge-m3</text>
+<text x="640.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">searches your</text>
+<text x="640.0" y="225" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">documents</text>
+<line x1="710" y1="185.0" x2="732" y2="185.0" stroke="#d9b26b" stroke-width="2.5"/><polygon points="740,185.0 730,179.0 730,191.0" fill="#d9b26b"/>
+<rect x="740" y="130" width="140" height="110" rx="12" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="810.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Ollama</text>
+<text x="810.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">writes the reply</text>
+<line x1="880" y1="185.0" x2="902" y2="185.0" stroke="#d9b26b" stroke-width="2.5"/><polygon points="910,185.0 900,179.0 900,191.0" fill="#d9b26b"/>
+<rect x="910" y="130" width="140" height="110" rx="12" fill="#252f52" stroke="#f7f3ea" stroke-opacity="0.15"/>
+<text x="980.0" y="178" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#f7f3ea">Piper</text>
+<text x="980.0" y="206" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f7f3eaaa" text-anchor="middle">text to speech</text>
+<path d="M 980.0 240 C 980.0 330, 100.0 330, 100.0 250" fill="none" stroke="#d9b26b" stroke-width="2.5" stroke-dasharray="6 6"/>
+<polygon points="100.0,242 94.0,253 106.0,253" fill="#d9b26b"/>
+<text x="540.0" y="350" text-anchor="middle" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" fill="#f7f3eacc">the reply comes back as audio, interruptible at any point</text>
+<text x="1230" y="258" text-anchor="end" font-family="Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#f7f3ea88">docker compose up</text>
+</svg>
