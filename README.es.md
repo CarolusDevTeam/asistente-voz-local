@@ -4,11 +4,44 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="Licencia: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/funciona-sin%20internet-d9b26b?style=flat-square&labelColor=1b2340" alt="Funciona sin internet">
   <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
+  <a href="https://github.com/CarolusDevTeam/asistente-voz-local/stargazers"><img src="https://img.shields.io/github/stars/CarolusDevTeam/asistente-voz-local?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Estrellas"></a>
+  <img src="https://img.shields.io/github/last-commit/CarolusDevTeam/asistente-voz-local?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Último cambio">
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Español</b></p>
 
 <p align="center"><a href="#ponerlo-en-marcha">Ponerlo en marcha</a> · <a href="#qué-hace">Qué hace</a> · <a href="#cómo-funciona">Cómo funciona</a> · <a href="#personalidades">Personalidades</a> · <a href="#configuración">Configuración</a></p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔒 Nada sale de tu máquina
+Voz, modelo y documentos en local. Sin claves de API ni cuentas.
+
+</td>
+<td width="50%" valign="top">
+
+### 🗣️ Habla como una persona
+Sabe cuándo has terminado y puedes cortarle a media frase. Una tos no cuenta.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📄 Responde con tus archivos
+Suelta un PDF en plena llamada. Cada respuesta que lo usa enseña la fuente.
+
+</td>
+<td width="50%" valign="top">
+
+### 🧠 Recuerda sin inventar
+Cada recuerdo tiene que citar tus palabras exactas, y el código lo comprueba.
+
+</td>
+</tr>
+</table>
 
 Un asistente de voz con el que hablas desde el navegador y que funciona entero en tu máquina: el reconocimiento de voz, el modelo de lenguaje, la voz y tus documentos. Sin claves de API, sin cuentas y sin que el audio salga del ordenador.
 
@@ -167,6 +200,10 @@ Para pasar solo algunas: `-e ESCENARIOS=2,5`.
 ## Idioma
 
 La página, las personalidades de serie y la voz están en español. Whisper y Piper entienden y hablan muchos otros idiomas; para cambiarlo hay que tocar el argumento `VOZ` de `agente/Dockerfile` e `IDIOMA` en `agente/voz.py`. Otros idiomas no se han probado todavía, y se agradecen las contribuciones.
+
+## Más de Carolus
+
+🩺 **[medico-servidores](https://github.com/CarolusDevTeam/medico-servidores)**: Un plugin de Claude Code que revisa tu servidor Linux y explica en lenguaje llano qué falla.
 
 ## Licencia
 

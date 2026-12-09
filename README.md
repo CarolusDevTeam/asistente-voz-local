@@ -4,11 +4,44 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-d9b26b?style=flat-square&labelColor=1b2340" alt="License: Apache 2.0"></a>
   <img src="https://img.shields.io/badge/runs-offline-d9b26b?style=flat-square&labelColor=1b2340" alt="Runs offline">
   <img src="https://img.shields.io/badge/docker-compose-d9b26b?style=flat-square&labelColor=1b2340" alt="Docker Compose">
+  <a href="https://github.com/CarolusDevTeam/asistente-voz-local/stargazers"><img src="https://img.shields.io/github/stars/CarolusDevTeam/asistente-voz-local?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Stars"></a>
+  <img src="https://img.shields.io/github/last-commit/CarolusDevTeam/asistente-voz-local?style=flat-square&labelColor=1b2340&color=d9b26b" alt="Last commit">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#what-it-does">What it does</a> · <a href="#how-it-works">How it works</a> · <a href="#personalities">Personalities</a> · <a href="#configuration">Configuration</a></p>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔒 Nothing leaves your machine
+Speech, model, voice and documents run locally. No API keys, no accounts.
+
+</td>
+<td width="50%" valign="top">
+
+### 🗣️ Talks like a person
+Knows when you've finished, and you can interrupt it mid-sentence. A cough doesn't count.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📄 Answers from your files
+Drop a PDF mid-call. Every answer that used it shows the source.
+
+</td>
+<td width="50%" valign="top">
+
+### 🧠 Remembers, honestly
+Each memory must quote your exact words, checked by code before saving.
+
+</td>
+</tr>
+</table>
 
 A voice assistant you talk to from your browser, where everything runs on your own machine: speech recognition, the language model, the voice, your documents. No API keys, no accounts, no audio leaving the computer.
 
@@ -167,6 +200,10 @@ Run a subset with `-e ESCENARIOS=2,5`.
 ## Language
 
 The interface, the bundled personalities and the voice are Spanish. Whisper and Piper cover many other languages; switching means changing the `VOZ` build argument in `agente/Dockerfile` and `IDIOMA` in `agente/voz.py`. Other languages have not been tested yet, and pull requests are welcome.
+
+## More from Carolus
+
+🩺 **[medico-servidores](https://github.com/CarolusDevTeam/medico-servidores)**: A Claude Code plugin that gives your Linux server a check-up and explains what's wrong in plain language.
 
 ## License
 
